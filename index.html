@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Anime | Fan Page</title>
+<meta name="description" content="Anime I've watched and loved. Click one to open its own page with the story, characters and scenes.">
+<style>
+:root{--bg:#0d0e1f;--bg2:#1b1840;--card:#171a3c;--line:#343a78;--text:#f4f2ff;--muted:#b8b8e2;--accent:#a3a0ff;--gold:#ffd27a;--shadow:0 12px 34px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:light){:root{--bg:#f6f5ff;--bg2:#e6e5ff;--card:#fff;--line:#d3d2f3;--text:#1f1f45;--muted:#5d5d8f;--accent:#5147d6;--gold:#8f5a00;--shadow:0 10px 28px rgba(74,74,192,.12)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(900px 520px at 85% -5%,var(--bg2),transparent 60%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 16px;align-items:center;flex-wrap:wrap;min-height:56px;font-size:.88rem}
+nav b{font-family:Georgia,serif;margin-right:auto;font-size:1.05rem}
+.hero{text-align:center;padding:70px 0 30px}
+.kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);margin:10px 0}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 20px}
+.pick{display:block;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;background:var(--card);padding:12px 14px;color:var(--text);text-align:left}
+.pick:hover{text-decoration:none;transform:translateY(-2px)}
+.pick b{font:700 1.5rem Georgia,serif;color:var(--c)}.pick span{display:block;font-size:.88rem;line-height:1.3}
+.show{padding:44px 0;border-top:1px solid var(--line)}
+.banner{position:relative;border-radius:20px;overflow:hidden;min-height:230px;background:linear-gradient(135deg,var(--c),var(--bg2));display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner .ov{position:relative;padding:60px 24px 22px;width:100%;background:linear-gradient(transparent,rgba(8,8,24,.88));color:#fff}
+.banner h2{font-size:clamp(1.5rem,4.5vw,2.4rem)}
+.banner .rk{font:700 .85rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.banner .jp{opacity:.85;font-size:.9rem}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin:22px 0}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{font-size:1.05rem;margin-bottom:8px}
+.box p+p{margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{font-size:.78rem;font-weight:600;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 20%,transparent)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem}dt{color:var(--muted)}dd{font-weight:600}
+.take{margin-top:16px;padding:12px 16px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:0 12px 12px 0}
+.take b{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sub{font-size:1.15rem;margin:26px 0 12px}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ch .ph{aspect-ratio:3/4}
+.ch div.t{padding:10px 12px;font-size:.9rem;line-height:1.35}.ch small{display:block;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.shots .ph{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line)}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,var(--card)),var(--card));cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.missing{cursor:default;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.ph.missing img{display:none}
+.ph.missing::after{content:attr(data-path);font:.7rem monospace;color:var(--muted);word-break:break-all}
+.quote{font:italic 1.25rem Georgia,serif;color:var(--gold);text-align:center;margin-top:28px}
+dialog{border:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto}dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:94vw;max-height:90vh;border-radius:12px;display:block}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pick:hover{transform:none}}
+.tabs{display:flex;gap:6px}
+.tabs button{font:600 .88rem system-ui;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.intro{color:var(--muted);margin:36px 0 18px}
+details.wl{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;margin-bottom:12px;padding:0 18px}
+details.wl summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+details.wl summary::-webkit-details-marker{display:none}
+details.wl summary b{font:700 1.15rem Georgia,serif}details.wl summary span{color:var(--muted);font-size:.85rem}
+details.wl summary::after{content:"＋";margin-left:auto;color:var(--c)}details.wl[open] summary::after{content:"－"}
+details.wl .show{border-top:1px solid var(--line);padding:24px 0}
+/* hub tiles */
+.grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:10px 0 50px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;overflow:hidden;color:var(--text);transition:transform .2s,box-shadow .2s}
+.tile:hover{text-decoration:none;transform:translateY(-4px);box-shadow:var(--shadow)}
+.tile .cv{aspect-ratio:16/10;background:linear-gradient(135deg,var(--c),var(--bg2));position:relative}
+.tile .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tb{padding:14px 16px 18px}
+.tile .rk{font:700 .74rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.tile h3{font-size:1.1rem;margin:4px 0}
+.tile p{color:var(--muted);font-size:.9rem;line-height:1.45}
+.tile .go{display:inline-block;margin-top:10px;font-weight:700;font-size:.85rem;color:var(--accent)}
+.back{font-weight:600;font-size:.9rem}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 10px;border-top:1px solid var(--line)}
+.pager a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);font-weight:600;font-size:.9rem}
+.missingmsg{padding:80px 0;text-align:center}
+.banner h1{font-size:clamp(1.5rem,4.5vw,2.4rem)}
+
+[hidden]{display:none!important}
+nav .brand{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:var(--text);margin-right:auto}
+nav .brand:hover{text-decoration:none}
+.backbtn{display:inline-flex;align-items:center;gap:6px;font:600 .9rem system-ui;color:#fff;background:var(--accent);border-radius:999px;padding:7px 16px}
+.backbtn:hover{text-decoration:none;filter:brightness(1.12)}
+.pager .mid{background:var(--accent);border-color:var(--accent);color:#fff}
+.banner{min-height:300px}
+.banner img{object-position:center 28%}
+.banner .ov{padding-top:110px;background:linear-gradient(rgba(8,8,24,0),rgba(8,8,24,.6) 40%,rgba(8,8,24,.92))}
+.banner .rk{color:#ffd98a}
+.tile .cv img{object-position:center 28%}
+.stars{color:#f2b134;letter-spacing:2px;font-size:1rem;line-height:1.3;margin:2px 0}
+.stars .off{color:rgba(150,150,180,.4)}
+.stars b{font:700 .8rem system-ui;letter-spacing:0;margin-left:6px;color:var(--muted)}
+.banner .stars b{color:#fff}
+.wlist{display:grid;gap:20px;margin:10px 0 50px}
+.wcard{display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;overflow:hidden}
+.wcard .wimg{background:linear-gradient(135deg,var(--c),var(--bg2));height:230px;position:relative}
+.wcard .wimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.wcard .wbody{padding:20px 22px}
+.wcard .rk{font:700 .74rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.wcard h3{font-size:1.3rem;margin:2px 0}
+.wcard .jp{color:var(--muted);font-size:.85rem}
+.wcard p{margin-top:10px}
+.wcard dl{margin-top:14px}
+.wcard .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wcard .chips span{font-size:.78rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.wcard .more{display:inline-block;margin-top:14px;font-weight:700;font-size:.88rem}
+@media(max-width:520px){
+nav .wrap{flex-wrap:nowrap;gap:8px;min-height:52px}
+nav .brand{font-size:.98rem;white-space:nowrap}
+.tabs{gap:5px}
+.tabs button{font-size:.8rem;padding:6px 11px;white-space:nowrap}
+.backbtn{font-size:.82rem;padding:6px 13px;white-space:nowrap}
+.hero{padding:34px 0 14px}
+.hero h1{margin:6px 0}
+.hero p{margin-bottom:10px}
+.grid-tiles{margin-top:4px}
+}
+
+/* banner v2: blurred backdrop + full uncropped cover */
+.banner{min-height:300px;align-items:stretch;display:grid;grid-template-columns:1fr minmax(0,46%)}
+.banner img.bg{filter:blur(26px) saturate(1.3) brightness(.55);transform:scale(1.25);object-position:center}
+.banner img.poster{position:relative;grid-column:2;grid-row:1;inset:auto;width:calc(100% - 28px);height:calc(100% - 28px);margin:14px 14px 14px 0;object-fit:contain;object-position:center;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);align-self:center;background:rgba(0,0,0,.25)}
+.banner .ov{grid-column:1;grid-row:1;align-self:end;padding:30px 24px 26px;background:none;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.banner h1{font-size:clamp(1.4rem,3.6vw,2.3rem)}
+@media(max-width:700px){
+.banner{grid-template-columns:1fr;min-height:0}
+.banner img.poster{grid-column:1;grid-row:1;width:calc(100% - 24px);height:auto;max-height:240px;margin:12px 12px 0}
+.banner .ov{grid-column:1;grid-row:2;padding:16px 18px 20px}
+}
+
+/* hub v2: separate shelf + uncropped covers */
+.hero{padding-bottom:26px}
+.shelf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 18px;padding-top:22px;border-top:1px solid var(--line)}
+.shelf h2{font-size:1.3rem}
+.shelf span{color:var(--muted);font-size:.85rem}
+.grid-tiles{margin-top:0;gap:22px;align-items:stretch}
+.tile{display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tile .tb{flex:1;display:flex;flex-direction:column}
+.tile .go{margin-top:auto;padding-top:10px}
+.tile .cv{overflow:hidden}
+.tile .cv img.bg{position:absolute;inset:0;filter:blur(18px) brightness(.6) saturate(1.3);transform:scale(1.3)}
+.tile .cv img.fg{position:relative;object-fit:contain}
+.banner{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#000),#12132e)}
+.tile .cv img.bg{display:none}
+.tile .cv img.fg{object-fit:cover;object-position:center 30%}
+
+/* watched cards v2 */
+#watched{grid-template-columns:1fr;gap:24px}
+.wcard{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wcard .wimg{height:auto;aspect-ratio:16/9}
+.wcard .wimg img{object-position:center 30%}
+.wcard .wbody{padding:20px 22px 22px}
+.wcard h3{font-size:1.4rem;line-height:1.25}
+@media(min-width:800px){
+.wcard{grid-template-columns:minmax(0,42%) 1fr}
+.wcard .wimg{aspect-ratio:auto;min-height:260px}
+}
+
+/* banner v3: name only, no picture */
+.banner{display:block;min-height:0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 30%,#12132e))}
+.banner .ov{padding:34px 26px 30px;background:none;text-align:left}
+.banner h1{font-size:clamp(1.8rem,5.5vw,3rem);line-height:1.15;margin:6px 0}
+@media(max-width:700px){.banner .ov{padding:26px 20px 24px}}
+
+/* watched cards v3: image always on top, never a tall crop */
+@media(min-width:800px){
+.wcard{grid-template-columns:1fr}
+.wcard .wimg{aspect-ratio:21/8;min-height:0}
+.wcard .wimg img{object-position:center 25%}
+}
+
+/* watched cards v4: colored header with name, no picture */
+.wcard{border-top:0}
+.wcard .whead{padding:24px 24px 20px;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 30%,#12132e))}
+.wcard .whead .rk{color:#ffd98a}
+.wcard .whead h3{font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2;margin:4px 0}
+.wcard .whead .jp{color:rgba(255,255,255,.8)}
+.wcard .whead .stars b{color:#fff}
+.wcard .wbody .stars{display:none}
+
+/* top 3 category */
+.top3{margin:6px 0 4px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card))}
+.t3head h2{font-size:1.25rem}
+.t3head p{color:var(--muted);font-size:.9rem;margin:4px 0 14px}
+.t3list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.t3{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--c);color:var(--text)}
+.t3:hover{text-decoration:none;transform:translateY(-3px);box-shadow:var(--shadow)}
+.t3 .n{font:700 1.8rem Georgia,serif;color:var(--c);min-width:1.2ch}
+.t3 .tx{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
+.t3 small{color:var(--muted);font-size:.78rem}
+.t3 .arr{color:var(--accent);font-weight:700}
+@media(max-width:700px){.t3list{grid-template-columns:1fr}}
+
+/* tier list */
+.tiers{padding:34px 0 50px}
+.tiers h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:6px 0}
+.tl-intro{color:var(--muted);margin-bottom:22px}
+.trow{display:flex;margin-bottom:10px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.tlabel{flex:0 0 64px;display:flex;align-items:center;justify-content:center;font:800 2rem Georgia,serif;color:#1b1b2f}
+.tbody{flex:1;padding:12px 14px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.tnote{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border-left:5px solid var(--c);background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--text);font-weight:600;font-size:.9rem;line-height:1.25}
+.tchip:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow)}
+.tchip i{font:700 1.1rem Georgia,serif;color:var(--c);font-style:normal}
+.tempty{color:var(--muted);font-size:.85rem;padding:6px 0}
+@media(max-width:520px){.tlabel{flex-basis:48px;font-size:1.5rem}}
+
+/* what I felt */
+.felt{margin:18px 0;padding:20px 22px;border-radius:18px;border:1px solid var(--line);border-left:5px solid var(--c,var(--accent));background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--accent)) 16%,var(--card)),var(--card))}
+.felt b{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--accent))}
+.felt p{font:italic 1.15rem/1.65 Georgia,serif;margin-top:8px;color:var(--text)}
+.felt.why{--c:var(--accent);margin:0 0 20px}
+.felt.why p{font-size:1.05rem}
+
+/* features */
+.stats{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.stats div{flex:1;min-width:100px;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.stats b{display:block;font:700 1.6rem Georgia,serif;color:var(--accent)}
+.stats span{font-size:.78rem;color:var(--muted)}
+.explore{margin:22px 0 4px}
+.explore h2{font-size:1.1rem;margin-bottom:10px}
+.exlist{display:flex;flex-wrap:wrap;gap:8px}
+.exbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;font-size:.88rem}
+.exbtn:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.exbtn small{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.fchip{font:600 .8rem system-ui;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.fchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:10px}
+.relc{display:block;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);color:var(--text)}
+.relc:hover{text-decoration:none;box-shadow:var(--shadow)}
+.relc small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.sharerow{margin:18px 0 0}
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;background:var(--card)}
+.steps a{display:block;padding:14px 16px 14px 52px;position:relative;color:var(--text)}
+.steps a:hover{text-decoration:none;box-shadow:var(--shadow)}
+.steps a::before{content:counter(s);position:absolute;left:16px;top:10px;font:700 1.5rem Georgia,serif;color:var(--c)}
+.steps span{display:block;color:var(--muted);font-size:.88rem}
+.felt .mt{font-style:normal;font-weight:700}
+.felt .lk{font:600 .88rem system-ui;margin-top:10px}
+.tchip small{font-weight:400;color:var(--muted)}
+/* trimmed first page */
+#filters{display:none!important}
+.explore{margin-bottom:22px}
+
+/* share button v2 */
+.sharebtn{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,30,.45);backdrop-filter:blur(6px);color:#fff;font:600 .82rem system-ui;cursor:pointer;transition:background .2s,transform .2s}
+.sharebtn:hover{background:rgba(10,10,30,.7);transform:translateY(-1px)}
+.sharebtn.ok{background:#2e9e6b;border-color:#2e9e6b}
+@media(max-width:480px){.sharebtn{padding:9px}.sharebtn span{display:none}.sharebtn.ok{padding:8px 14px}.sharebtn.ok span{display:inline}}
+
+/* character pages */
+a.ch{display:block;color:inherit}
+a.ch:hover{text-decoration:none;transform:translateY(-3px)}
+.cportrait{padding:12px;display:flex;align-items:center;justify-content:center}
+.cportrait .ph{width:100%;max-width:260px;aspect-ratio:3/4;margin:0 auto}
+
+/* top 3 special */
+.top3{position:relative;overflow:hidden;border-color:color-mix(in srgb,#f2c46b 45%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,#f2c46b 18%,transparent),0 14px 50px rgba(242,196,107,.14)}
+.top3::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,225,150,.16) 50%,transparent 58%);animation:t3shine 6s ease-in-out infinite;pointer-events:none}
+@keyframes t3shine{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.top3>*{position:relative}
+.t3head h2{background:linear-gradient(90deg,var(--gold),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.t3list{grid-template-columns:1fr 1fr}
+.t3-1{grid-column:1/-1;padding:20px 18px;border-left-width:6px;box-shadow:0 0 0 1px color-mix(in srgb,#f2c46b 55%,transparent),0 0 28px rgba(242,196,107,.25);position:relative}
+.t3-1 b{font-size:1.15rem}
+.t3-1::after{content:"\265B  #1";position:absolute;top:8px;right:14px;font:700 .78rem system-ui;letter-spacing:.1em;color:var(--gold)}
+.t3 .n{display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;border-radius:50%;font-size:1.2rem;color:#2a1c00;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.t3-1 .n{width:50px;height:50px;min-width:50px;font-size:1.45rem;background:linear-gradient(135deg,#fff1b8,#f2c46b 55%,#c8902a)}
+.t3-2 .n{background:linear-gradient(135deg,#ffffff,#cfd3dc 55%,#9aa1b0)}
+.t3-3 .n{background:linear-gradient(135deg,#ffd9b8,#d99256 55%,#a35f2a)}
+@media(max-width:700px){.t3list{grid-template-columns:1fr}.t3-1::after{display:none}}
+@media(prefers-reduced-motion:reduce){.top3::before{animation:none}}
+
+/* character profile */
+.cabout{margin-top:8px;line-height:1.65}
+.crel{list-style:none;margin-top:6px}
+.crel li{padding:4px 0;color:var(--text)}
+.crel li::before{content:"\2022  ";color:var(--c,var(--accent))}
+.cols dl{margin-top:4px}
+
+/* phone fixes */
+@media(max-width:520px){
+nav .wrap{gap:6px}
+.tabs{gap:4px}
+.tabs button{font-size:.76rem;padding:6px 10px}
+nav .brand,.brand{font-size:.95rem;white-space:nowrap}
+.top3{padding:16px 14px}
+.t3-1{padding:14px 14px}
+.t3 .tx b{font-size:.98rem}
+.banner .ov{padding-right:58px}
+.pager{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.pager a{text-align:center;justify-content:center;white-space:normal;line-height:1.25;padding:10px 12px}
+.pager .mid{grid-column:1/-1;order:3}
+.trow .tchips{gap:6px}
+.tchip{font-size:.85rem}
+}
+@media(max-width:520px){.hero{padding-left:12px;padding-right:12px}.hero h1{font-size:2rem}}
+.shots:empty,.sub:has(+ .shots:empty){display:none}
+
+
+/* top 5 + final page */
+.finallink{display:inline-block;margin-top:14px;font-size:.85rem;color:var(--gold);text-decoration:none;opacity:.85;border-bottom:1px dotted currentColor}
+.finallink:hover{opacity:1}
+.t3-5 .n{background:linear-gradient(135deg,#e6e0ff,#8c8cf0 55%,#5a5ac0)}
+.t3-4 .n{background:linear-gradient(135deg,#ffd6e6,#e8588a 55%,#a82c5c)}
+.fin{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 18px;border-radius:22px;color:#f3eefc;background:radial-gradient(ellipse at 50% 0%,#3b2f6b 0%,#171433 55%,#0b0a1c 100%);position:relative;overflow:hidden}
+.fin::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff9,transparent),radial-gradient(1px 1px at 80% 14%,#fff8,transparent),radial-gradient(1.5px 1.5px at 66% 70%,#fff7,transparent),radial-gradient(1px 1px at 24% 82%,#fff8,transparent),radial-gradient(1px 1px at 90% 52%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 40%,#fff5,transparent);animation:twk 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twk{from{opacity:.35}to{opacity:1}}
+.fin>*{position:relative;opacity:0;animation:finin 1.6s ease forwards}
+.fin .f1{animation-delay:.3s}.fin .f2{animation-delay:1.6s}.fin .f3{animation-delay:3.2s}.fin .f4{animation-delay:4.4s}
+@keyframes finin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fin small{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:#b9aee8}
+.fin h1{font:600 clamp(1.6rem,6vw,2.6rem)/1.3 Georgia,serif;margin:18px 0 10px;max-width:16em}
+.fin h1 em{color:#ffb8d4;font-style:italic}
+.fin p{max-width:30em;color:#d8d0f2;line-height:1.7;margin:6px 0}
+.fin .five{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.fin .five a{color:#fff;text-decoration:none;font-size:.82rem;padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.fin .back{margin-top:22px;color:#b9aee8;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.fin>*{animation:none;opacity:1}.fin::before{animation:none}}
+/* legendary tier */
+.tlabel.leg{flex-basis:64px;writing-mode:vertical-rl;transform:none;font:800 .95rem system-ui;letter-spacing:.18em;text-transform:uppercase;color:#3a2600;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.trow:first-of-type .tbody{background:linear-gradient(135deg,color-mix(in srgb,#f2c46b 14%,var(--card)),var(--card))}
+@media(max-width:520px){.tlabel.leg{flex-basis:48px;font-size:.8rem}}
+.cportrait:empty{display:none}
+.cols:has(>.cportrait:empty){grid-template-columns:1fr}
+
+/* navigation v2 */
+.bnav{display:none}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.excard{position:relative;display:flex;flex-direction:column;gap:2px;padding:18px 44px 18px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);min-height:76px}
+.excard:hover{text-decoration:none;border-color:var(--accent);box-shadow:var(--shadow)}
+.excard b{font-size:1.02rem}.excard span{color:var(--muted);font-size:.86rem}
+.excard i{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--accent);font-size:1.2rem}
+#navback{min-height:40px;display:inline-flex;align-items:center}
+.pager a,.exbtn,.tchip,.fchip{min-height:44px}
+.pager a{display:flex;align-items:center;justify-content:center}
+.tabs button{min-height:40px}
+@media(max-width:700px){
+.bnav{display:none!important;position:fixed;top:auto;left:0;right:0;bottom:0;height:auto;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:14px;color:var(--muted);font:600 .7rem system-ui}
+.bnav a:hover{text-decoration:none}
+.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav a.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+}
+
+/* speech box + hit different tag */
+.speech .sphead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.speech .sptr{font:600 .8rem system-ui;padding:7px 14px;min-height:36px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--text);cursor:pointer}
+.speech .sptr:hover{background:color-mix(in srgb,var(--c) 28%,transparent)}
+.speech p{font:italic 1.05rem/1.7 Georgia,'Hiragino Mincho ProN','Yu Mincho',serif}
+.speech p[hidden]{display:none}
+.hdtag{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;font:600 .82rem system-ui;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.hdtag:hover{text-decoration:none;background:color-mix(in srgb,var(--gold) 20%,transparent)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#/">My Anime</a><div class="tabs" role="tablist" id="tabs"><button role="tab" id="t-fav" aria-selected="true">Favorites</button><button role="tab" id="t-list" aria-selected="false">Watched list</button><button role="tab" id="t-tier" aria-selected="false">Tier list</button></div><a class="backbtn" id="navback" href="#/" hidden>← All anime</a></div></nav>
+<div id="home">
+<header class="hero wrap">
+  <div class="kicker">Unofficial fan page</div>
+  <h1>The anime I watched and loved.</h1>
+  <p>Romance, revenge, magic, nostalgia and a little isekai. Click any anime to open its own page with the story, characters and scenes.</p>
+</header>
+<main class="wrap"><section id="top3" class="top3" aria-labelledby="t3h"><div class="t3head"><h2 id="t3h">Top 5 · The ones that hit different</h2><p>Quiet moments and big speeches that hit me in the feelings, and I still can't fully explain why.</p></div><div id="t3list" class="t3list"></div><a class="finallink" href="#/final">One last thing →</a></section><div id="stats" class="stats"></div><section id="explore" class="explore"><h2>Explore</h2><div id="exlist" class="exlist"></div></section><div class="shelf"><h2 id="shelf-title">Favorites</h2><span>Tap a card to open its page</span></div><div id="filters" class="filters" aria-label="Filter by genre"></div><div id="fav" class="grid-tiles"></div><div id="watched" class="grid-tiles" hidden></div></main>
+</div>
+<main class="wrap" id="page" hidden></main>
+<footer><div class="wrap"><p>An unofficial fan page made with love. All titles, characters and images belong to their respective creators, studios and publishers.</p></div></footer>
+<dialog id="lb" aria-label="Enlarged image"><img id="lbimg" alt=""></dialog>
+<script>
+window.onerror=function(m,u,l){var d=document.getElementById("errbox");if(!d){d=document.createElement("div");d.id="errbox";d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a1020;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap";document.body&&document.body.appendChild(d)}if(d)d.textContent="Error: "+m+" (line "+l+")";return false};
+/* ============ EDIT HERE ============
+ Add a new anime by copying one block below (keep the commas between blocks).
+ rating:1-5 is your score (shown as stars). Every anime appears in the Watched list; list:true keeps one out of Favorites.
+ Images: images/<slug>/cover.jpg · images/<slug>/characters/<character-name>.jpg · images/<slug>/scenes/scene-1.jpg …
+ Missing images show a placeholder with the file path to use.
+ Want more scenes? Just save extra pictures as scene-7.jpg, scene-8.jpg ... (up to scene-24.jpg) in the same scenes folder. They show up on their own, no editing needed. */
+var ANIMES=[
+{slug:"angel-next-door",rating:5,cry:1,rank:"#1 · Legendary",color:"#e9c46a",title:"The Angel Next Door Spoils Me Rotten",jp:"お隣の天使様にいつの間にか駄目人間にされていた件",
+ tagline:"A quiet kindness that spoils you before you notice.",
+ desc:["Amane Fujimiya lives alone and keeps to himself. His neighbor Mahiru Shiina is the school's perfect “angel”, until a rainy evening, when he lends her his umbrella and she starts looking after him.","What follows is slow, gentle and incredibly warm, the kind of story that spoils you rotten without you realizing it."],
+ tags:["Romance","Slice of life","Wholesome","Emotional"],
+ facts:[["Studio","Project No.9"],["Aired","Jan–Mar 2023 · 12 eps"],["Genre","Romance, slice of life"],["Source","Light novel by Saekisan"]],
+ felt:"I wasn't ready for how much this one would get to me. It spoils me rotten, and somewhere along the way I realized I was actually tearing up. It isn't loud. It's the feeling of someone caring about someone, quietly, again and again, until it hits you how rare that is. I can't fully explain it. I just know it stayed with me.",
+ take:"It spoils me rotten, and it genuinely made me tear up. It really changed my view.",
+ chars:[["Amane Fujimiya","The quiet neighbor"],["Mahiru Shiina","The school's angel"],["Itsuki Akazawa","Amane's best friend"],["Chitose Shirakawa","Mahiru's friend"]],
+ scenes:6,quote:"“Being cared for can feel like a miracle.”"},
+{slug:"shikimori",rating:5,cry:2,rank:"#2 · Legendary",color:"#ff7eb6",title:"Shikimori's Not Just a Cutie",jp:"可愛いだけじゃない式守さん",
+ tagline:"The perfect girlfriend, until he's in trouble.",
+ desc:["Izumi is a second-year with terrible luck who keeps getting pulled into trouble. His girlfriend Shikimori is sweet and affectionate, and the moment he's in danger she turns into a cool, capable hero.","A high school romantic comedy about the couple and their friends."],
+ tags:["Romance","Comedy","School life"],
+ facts:[["Studio","Doga Kobo"],["Aired","Spring 2022"],["Genre","Romance, comedy"],["Source","Manga by Keigo Maki"]],
+ take:"Legendary. It really hit different.",
+ chars:[["Shikimori","The girlfriend"],["Izumi","The unlucky boyfriend"],["Kyo Nekozaki","Shikimori's friend"],["Yui Hachimitsu","Shikimori's friend"],["Shu Inuzuka","Izumi's friend"]],
+ scenes:0,quote:"“She's more than just cute.”"},
+{slug:"horimiya",rating:5,cry:3,rank:"#3 · Legendary",color:"#f2a65a",title:"Horimiya",jp:"ホリミヤ",
+ tagline:"Everyone has a side the world never sees.",
+ desc:["Kyoko Hori is popular and polished at school, but at home she's busy and low-key. Izumi Miyamura seems like a quiet, gloomy classmate, but he hides piercings and tattoos.","When they run into each other outside school, each discovers the other's hidden side, and a warm, close bond begins."],
+ tags:["Romance","Slice of life","Wholesome"],
+ facts:[["Studio","CloverWorks"],["Aired","2021 · 13 eps"],["Genre","Romance, slice of life"]],
+ felt:"That speech at the end got me. I felt it before I could even think about why, and I teared up. It really changed my view, and I'm still working out how. I can't put it into words yet, but I know it hit different.",
+ speech:{title:"The speech that hit different",jp:"物語の終わり近く、宮村が堀に気持ちを伝える場面。二人の間に距離はなく、これほど誰かと近くにいたことはないと語ります。ありのままの自分でいられるようになった感謝と、「君のために何ができるだろう」という想いが込められています。",en:"Near the end, Miyamura tells Hori how he feels. He says there is no distance between them and that he has never been this close to anyone. It is about being himself in front of her, his gratitude, and asking what he can do for her in return."},
+ take:"Third favorite! That speech at the end hit different, and it really changed my view.",
+ chars:[["Kyoko Hori","Popular on the outside"],["Izumi Miyamura","Quiet with a hidden side"],["Yuki Yoshikawa","Classmate"],["Tooru Ishikawa","Classmate"],["Kakeru Sengoku","Classmate"],["Remi Ayasaki","Classmate"]],
+ scenes:6,quote:"“You only see part of a person until you look closer.”"},
+{slug:"masamune",rating:5,cry:5,rank:"#5 · S tier",color:"#8c8cf0",title:"Masamune-kun's Revenge",jp:"政宗くんのリベンジ",
+ tagline:"The revenge was never just about love.",
+ desc:["Years ago, Masamune Makabe was a shy, chubby kid harshly rejected by Aki Adagaki. He never forgot it. He got fit, reinvented himself and came back to town with a plan: make her fall for him, then reject her just as coldly.","But revenge is rarely simple. New people, old feelings and a few surprises keep pulling the plan off course."],
+ tags:["Romance","Comedy","Revenge","Nostalgic"],
+ facts:[["Studio","Silver Link"],["Season 1","2017 · 12 eps"],["Season 2 (R)","2023 · 12 eps"],["Source","Manga by Hazuki Takeoka"]],
+ felt:"This one has had me emotional since the first time I watched it, and it still does. It's the one I keep coming back to, and the feeling hasn't gone away.",
+ take:"One of my favorites, and it still gets me. It had me emotional, and it still does, to this day.",
+ chars:[["Aki Adagaki","The Brutal Princess"],["Masamune Makabe","The Revenge Seeker"],["Yoshino Koiwai","The Hidden Truth"],["Neko Fujinomiya","Unspoken Feelings"],["Kojuro Shuri","The Best Friend"],["Tae Futaba","The Supportive Friend"]],
+ scenes:6,quote:"“In another life, perhaps.”"},
+{slug:"married-couple",rating:5,cry:4,rank:"#4 · S tier",color:"#e8588a",title:"More Than a Married Couple, But Not Lovers",jp:"夫婦以上、恋人未満。",
+ tagline:"Married in practice, not in love. Yet.",
+ desc:["Two classmates are paired up as a “married couple” in a school program that teaches what married life is really like. They share the daily routine of a couple, even though they aren't actually together.","Sweet, funny and full of moments that sneak up on you."],
+ tags:["Romance","Comedy","School life"],
+ facts:[["Genre","Romantic comedy"],["Setting","High school"]],
+ take:"Hit me emotionally, and I still think about it. It hit me emotionally and I still think about it, but it didn't hit as deep as my top three.",
+ chars:[["Jiro Yakuin","The husband","jiro-yuzuki"],["Akari Watanabe","The wife"]],
+ scenes:6,quote:"“More than a married couple…”"},
+{slug:"gatherer",rating:5,list:true,rank:"Watched",color:"#6fd0c4",title:"A Gatherer's Adventure in Isekai",jp:"素材採取家の異世界旅行記",
+ tagline:"A search skill and a whole new world.",
+ desc:["Takeru Kamishiro was an ordinary office worker until he's summoned to Madeus, a world of swords and magic. He starts his new life with enhanced strength, powerful magic and a rare “search” skill that finds valuable items.","A gentle journey about exploring, gathering and enjoying the road."],
+ tags:["Isekai","Adventure","Cozy"],
+ facts:[["Studio","Tatsunoko Production × SynergySP"],["Aired","Fall 2025 · 12 eps"],["Source","Light novel by Masuo Kinoko"]],
+ take:"A gentle adventure I love, with a great balance of exploring and relaxing.",
+ chars:[["Takeru Kamishiro","The Gatherer"],["Bee","Main cast"],["Brolite","Main cast"]],
+ scenes:6,quote:"“Every road is a new adventure.”"},
+{slug:"cheat-skill",rating:5,rank:"S tier",color:"#6fd3ff",title:"I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too",jp:"異世界でチート能力を手にした俺は、現実世界をも無双する〜レベルアップは人生を変えた〜",
+ tagline:"He leveled up in another world. It changed his real life too.",
+ desc:["Yuya Tenjo is a bullied, self-doubting guy who gets pulled into another world and comes back stronger, taller and better looking, without really noticing. Now he moves between two worlds, and the people around him start to change too.","It was S tier for me. I honestly don't know why it ended, it was so good, and it changed things."],
+ tags:["Action","Fantasy","Isekai","Romance"],
+ facts:[["Director (S1)","Shingo Tanabe"],["Aired","April–June 2023, 13 episodes"],["Genre","Isekai, action fantasy"],["Source","Light novel by Miku, character design by Rein Kuwashima"],["Season 2","Studio Millepensee, January 2027"]],
+ take:"S tier. It changed things, and I wish it hadn't ended.",
+ chars:[["Yuya Tenjo","The protagonist"],["Lexia von Arselia","Half-elf princess"],["Kaori Hojo","His close friend"],["Night","His Black Fenrir"],["Luna","Former assassin"],["Kaede Kazama","Track and field"],["Yuti","Former Fallen Saint"],["Akatsuki","His second familiar"]],scenes:0,quote:"“He leveled up in another world. It changed his real life too.”"},
+{slug:"alya",rating:5,rank:"Hit me emotionally",color:"#7fb4ff",title:"Alya Sometimes Hides Her Feelings in Russian",jp:"時々ボソッとロシア語でデレる隣のアーリャさん",
+ tagline:"She says it in Russian. He understands every word.",
+ desc:["Alya is the admired, composed student council beauty who quietly murmurs sweet things in Russian, sure that nobody next to her understands. Her seatmate Masachika has a secret of his own.","It hit different, emotionally. Moving, but my top three hit different."],
+ tags:["Romance","Comedy","School life"],
+ facts:[["Studio","Doga Kobo"],["Aired","2024"],["Genre","Romantic comedy"]],
+ take:"It hit me emotionally, but my top three hit different.",
+ chars:[["Alisa “Alya” Kujo","The Student Council beauty"],["Masachika Kuze","The seatmate with a secret"],["Yuki Suou","Student council"],["Maria Kujo","Alya's family"],["Nonoa Miyamae","Classmate"],["Ayano Kimishima","Student council"]],
+ scenes:6,quote:"“Some feelings are easier said in another language.”"},
+{slug:"iceblade",rating:5,rank:"Amazing",color:"#c7a0ff",title:"The Iceblade Sorcerer Shall Rule the World",jp:"冰剣の魔術師が世界を統べる",
+ tagline:"The strongest sorcerer is sitting in the back row.",
+ desc:["Ray White is a sorcerer who helped win a devastating war. Now he enrolls at an elite magic academy while hiding who he really is, posing as a commoner.","The wealthier students look down on him, but he quickly makes friends, and a conspiracy troubling the school gives him something to deal with."],
+ tags:["Fantasy","Magic","Action","Academy"],
+ facts:[["Studio","Cloud Hearts"],["Season 1","Jan–Mar 2023"],["Season 2","Announced for Oct 2026"],["Source","Light novel by Nana Mikoshiba"]],
+ take:"Amazing!!!! One of my favorites, and I highly recommend it.",
+ chars:[["Ray White","The hidden war hero"],["Amelia Rose","Main cast"],["Elisa Griffith","Main cast"],["Rebecca Bradley","Main cast"]],
+ scenes:6,quote:"“Strength doesn't need to announce itself.”"},
+{slug:"lie-in-april",rating:1,list:true,noimg:true,rank:"F tier",color:"#8a8fb0",title:"Your Lie in April",jp:"四月は君の嘘",
+ tagline:"A pianist who can't hear his own music.",
+ desc:["Kousei Arima was a piano prodigy until his mother's death left him unable to hear his own playing. His grey, quiet life changes when he meets Kaori Miyazono, a free-spirited violinist.","A music drama about grief, performing and facing the past."],
+ tags:["Drama","Music","Romance"],
+ facts:[["Studio","A-1 Pictures"],["Aired","Oct 2014–Mar 2015 · 22 eps"],["Source","Manga by Naoshi Arakawa"]],
+ take:"I didn't like it. F tier for me.",
+ chars:[["Kousei Arima","The former piano prodigy"],["Kaori Miyazono","The free-spirited violinist"],["Tsubaki Sawabe","Kousei's childhood friend"],["Ryota Watari","Kousei's friend"]],
+ scenes:0,quote:"“Not for me.”"}
+];
+
+var $=function(s){return document.querySelector(s)};
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function phx(path,alt){return '<div class="ph"><img src="'+path+'" alt="'+esc(alt)+'" onerror="this.parentNode.remove()"></div>'}
+function ph(path,alt,cls){return '<div class="ph '+(cls||'')+'" data-path="'+path+'"><img src="'+path+'" alt="'+esc(alt)+'" loading="lazy" onerror="this.parentNode.classList.add(\'missing\')"></div>'}
+function body(a){var p='images/'+a.slug+'/';
+ return '<div class="banner">'+shareBtn()+'<div class="ov"><div class="rk">'+esc(a.rank)+'</div>'+stars(a.rating)+'<h1>'+esc(a.title)+'</h1><div class="jp">'+esc(a.jp)+' · '+esc(a.tagline)+'</div></div></div>'
+ +'<div class="cols"><div class="box"><h3>The story</h3>'+a.desc.map(function(d){return '<p>'+esc(d)+'</p>'}).join('')
+ +'<div class="tags">'+a.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'
+ +'<div class="take"><b>My opinion</b>'+esc(a.take)+'</div></div>'
+ +'<div class="box"><h3>Quick facts</h3><dl>'+a.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl></div></div>'
+ +(a.felt?'<div class="felt"><b>What I felt</b><p>'+esc(a.felt)+'</p></div>':'')+speechBox(a)
+ +'<h3 class="sub">Characters</h3><div class="chars">'+a.chars.map(function(c){return '<a class="ch" href="#/c/'+a.slug+'/'+slug(c[0])+'">'+(a.noimg?phx:ph)(p+'characters/'+(c[2]||slug(c[0]))+'.jpg',c[0])+'<div class="t"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></div></a>'}).join('')+'</div>'
+ +'<h3 class="sub">Favorite scenes</h3><div class="shots">'+Array.apply(null,Array(a.scenes)).map(function(_,k){return ph(p+'scenes/scene-'+(k+1)+'.jpg',a.title+' scene '+(k+1))}).join('')+Array.apply(null,Array(Math.max(0,24-a.scenes))).map(function(_,k){var n=a.scenes+k+1;return phx(p+'scenes/scene-'+n+'.jpg',a.title+' scene '+n)}).join('')+'</div>'
+ +related(a)+'<p class="quote">'+esc(a.quote)+'</p>'}
+function stars(n){n=Math.max(0,Math.min(5,Math.round(n==null?5:n)));return '<div class="stars" role="img" aria-label="Rating '+n+' out of 5">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span><b>'+n+'/5</b></div>'}
+function wcard(a){
+  return '<article class="wcard" style="--c:'+a.color+'"><div class="whead"><div class="rk">'+esc(a.rank)+'</div><h3>'+esc(a.title)+'</h3><div class="jp">'+esc(a.jp)+'</div>'+stars(a.rating)+'</div><div class="wbody">'
+   +'<div class="take"><b>My opinion</b>'+esc(a.take)+'</div>'
+   +(a.felt?'<div class="felt"><b>What I felt</b><p>'+esc(a.felt)+'</p></div>':'')+speechBox(a)
+   +a.desc.map(function(d){return '<p>'+esc(d)+'</p>'}).join('')
+   +'<div class="tags">'+a.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'
+   +'<dl>'+a.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>'}).join('')+'</dl>'
+   +'<div class="chips" aria-label="Characters">'+a.chars.map(function(c){return '<span>'+esc(c[0])+'</span>'}).join('')+'</div>'
+   +'<a class="more" href="#/'+encodeURIComponent(a.slug)+'">See characters and scenes →</a>'
+   +'</div></article>';
+}
+function tile(a){
+  return '<a class="tile" data-tags="'+esc(a.tags.join('|'))+'" style="--c:'+a.color+'" href="#/'+encodeURIComponent(a.slug)+'">'
+   +'<div class="cv"><img class="bg" src="images/'+a.slug+'/cover.jpg" alt="" loading="lazy" onerror="this.remove()"><img class="fg" src="images/'+a.slug+'/cover.jpg" alt="" loading="lazy" onerror="this.remove()"></div>'
+   +'<div class="tb"><div class="rk">'+esc(a.rank)+'</div>'+stars(a.rating)+'<h3>'+esc(a.title)+'</h3><p>'+esc(a.tagline)+'</p><span class="go">Open page →</span></div></a>';
+}
+
+$('#t3list').innerHTML=ANIMES.filter(function(a){return a.cry}).sort(function(a,b){return a.cry-b.cry}).map(function(a,i){
+ return '<a class="t3 t3-'+(i+1)+'" style="--c:'+a.color+'" href="#/'+encodeURIComponent(a.slug)+'"><span class="n">'+(i+1)+'</span><span class="tx"><b>'+esc(a.title)+'</b><small>'+esc(a.jp)+'</small></span><span class="arr">→</span></a>'}).join('');
+$('#fav').innerHTML=ANIMES.filter(function(a){return !a.list}).map(tile).join('');
+var allWatched=ANIMES.filter(function(a){return !a.list}).concat(ANIMES.filter(function(a){return a.list}));
+$('#watched').className='wlist';
+$('#watched').innerHTML=allWatched.map(wcard).join('');
+var fromList=false;
+var _st=document.getElementById('shelf-title');['t-fav','t-list'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){_st.textContent=id==='t-fav'?'Favorites':'Watched list'})});
+$('#fav').addEventListener('click',function(e){if(e.target.closest('.tile'))fromList=false});
+$('#watched').addEventListener('click',function(e){if(e.target.closest('.more'))fromList=true});
+function tab(w){var f=w==='fav';$('#top3').hidden=!f;$('#stats').hidden=!f;$('#explore').hidden=!f;$('#filters').hidden=!f;$('#fav').hidden=!f;$('#watched').hidden=f;
+  $('#t-fav').setAttribute('aria-selected',f);$('#t-list').setAttribute('aria-selected',!f&&w==='list')}
+$('#t-tier').onclick=function(){location.hash='#/tiers'};
+$('#t-fav').onclick=function(){location.hash='#/'};
+$('#t-list').onclick=function(){location.hash='#list'};
+
+var TIERS=[["Legendary","linear-gradient(160deg,#fff1b8,#f2c46b 55%,#c8902a)","What I wish every anime could be. These really hit different.",["angel-next-door","shikimori","horimiya"]],
+ ["S","#ff7f7f","Basically legendary. These hit me hard too.",["cheat-skill","masamune","married-couple","alya"]],
+ ["A","#ffbf7f","Moved me, and really good.",["iceblade"]],
+ ["B","#ffdf7f","",[]],["C","#bfff7f","Enjoyable, but they didn\'t hit me like the rest.",["gatherer"]],["D","#7fffff","",[]],["F","#bf7fff","Didn\'t like it.",["lie-in-april"]]];
+function tierPage(){
+ var by=function(sl){return ANIMES.filter(function(a){return a.slug===sl})[0]};
+ return '<section class="tiers"><div class="kicker">My tier list</div><h1>Legendary to F, ranked by feelings.</h1><p class="tl-intro">Legendary is what I wish every anime could be. Tap any anime to open it.</p>'
+ +'<div class="felt why"><b>Why these three</b><p>These three didn\'t just entertain me. They hit me in the feelings and changed how I see things. I can\'t fully explain it, and honestly that\'s the point. If you watch them, maybe you\'ll feel it too.</p></div>'
+ +TIERS.map(function(t){
+  var items=t[3].map(by).filter(Boolean).map(function(a,i){return '<a class="tchip" style="--c:'+a.color+'" href="#/'+encodeURIComponent(a.slug)+'">'+(t[0]==='Legendary'?'<i>\u2605</i>':'')+'<span>'+esc(a.title)+'</span></a>'}).join('');
+  return '<div class="trow"><div class="tlabel'+(t[0]==='Legendary'?' leg':'')+'" style="background:'+t[1]+'">'+t[0]+'</div><div class="tbody">'+(t[2]?'<div class="tnote">'+esc(t[2])+'</div>':'')+'<div class="tchips">'+(items||'<span class="tempty">Nothing here, and that\'s a good thing.</span>')+'</div></div></div>'}).join('')+'</section>'}
+
+var MOMENTS=[
+{slug:"horimiya",title:"The speech at the end",note:"This is the one that got me. I felt it before I could even think about why, and I teared up."},
+{slug:"angel-next-door",title:"The moment I teared up",note:"It spoils me rotten, and somewhere in there it made me tear up for real."},
+{slug:"masamune",title:"Still hits me",note:"I've been emotional about this one since the first time I watched it, and I still am."},
+{slug:"married-couple",title:"It really hit different",note:"This one hit different too, and I wish I could live a love like that."},
+{slug:"cheat-skill",title:"Why did it end",note:"It was so good and it changed things for me. I still don't understand why it ended."}];
+var PLAN=[];
+var SONGS=[];
+function byslug(sl){return ANIMES.filter(function(a){return a.slug===sl})[0]}
+function chip(a){return '<a class="tchip" style="--c:'+a.color+'" href="#/'+encodeURIComponent(a.slug)+'"><span>'+esc(a.title)+'</span></a>'}
+function pageWrap(kicker,h,intro,inner){return '<section class="tiers"><div class="kicker">'+kicker+'</div><h1>'+h+'</h1><p class="tl-intro">'+intro+'</p>'+inner+'</section>'}
+function empty(msg){return '<div class="felt" style="--c:var(--muted)"><b>Coming soon</b><p>'+esc(msg)+'</p></div>'}
+var PAGES={
+ moments:function(){return pageWrap('Moments that hit me','The scenes that got me.','The moments I still think about, and why.',
+  MOMENTS.map(function(m){var a=byslug(m.slug);return '<div class="felt" style="--c:'+a.color+'"><b>'+esc(a.title)+'</b><p><span class="mt">'+esc(m.title)+'.</span> '+esc(m.note)+'</p><p class="lk"><a href="#/'+encodeURIComponent(a.slug)+'">Open the page →</a></p></div>'}).join(''))},
+ start:function(){var order=['angel-next-door','shikimori','horimiya','cheat-skill','masamune','married-couple','alya','iceblade','gatherer'];
+  return pageWrap('Start here','Where to start.','Not sure what to watch first? Go in this order.',
+  '<div class="felt why" style="--c:var(--accent)"><b>If you only watch one</b><p>Watch The Angel Next Door Spoils Me Rotten.</p></div>'
+  +'<ol class="steps">'+order.map(function(sl){var a=byslug(sl);return '<li style="--c:'+a.color+'"><a href="#/'+encodeURIComponent(a.slug)+'"><b>'+esc(a.title)+'</b><span>'+esc(a.tagline)+'</span></a></li>'}).join('')+'</ol>')},
+ characters:function(){return pageWrap('Characters','All the characters.','Everyone from every anime on this page.',
+  ANIMES.map(function(a){return '<h3 class="sub" style="color:'+a.color+'">'+esc(a.title)+'</h3><div class="tchips" style="margin-bottom:6px">'+a.chars.map(function(c){return '<a class="tchip" style="--c:'+a.color+'" href="#/c/'+a.slug+'/'+slug(c[0])+'"><span>'+esc(c[0])+'<small> '+esc(c[1])+'</small></span></a>'}).join('')+'</div>'}).join(''))},
+ next:function(){return pageWrap('Plan to watch','Up next.','What I want to watch next.',
+  PLAN.length?'<ul class="clean">'+PLAN.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>':empty('My list is empty right now. Check back soon.'))}
+};
+var EXPLORE=[["moments","Moments that hit me"],["start","Where to start"],["characters","All characters"],["final","One last thing"]];
+function related(a){
+ var sc=ANIMES.filter(function(b){return b.slug!==a.slug}).map(function(b){var sh=b.tags.filter(function(t){return a.tags.indexOf(t)>-1});return {b:b,sh:sh}}).filter(function(x){return x.sh.length}).sort(function(x,y){return y.sh.length-x.sh.length}).slice(0,2);
+ if(!sc.length)return '';
+ return '<h3 class="sub">If you liked this, try</h3><div class="rel">'+sc.map(function(x){return '<a class="relc" style="--c:'+x.b.color+'" href="#/'+encodeURIComponent(x.b.slug)+'"><b>'+esc(x.b.title)+'</b><small>Shares: '+x.sh.map(esc).join(', ')+'</small></a>'}).join('')+'</div>'}
+function shareBtn(){return '<button type="button" class="sharebtn" id="share" aria-label="Copy link to this anime"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span>Copy link</span></button>'}
+
+
+
+var CINFO={
+"shikimori/shikimori":{jp:"式守",voice:"Saori Onishi",who:"Second-year student, Izumi's girlfriend",about:["Normally sweet and affectionate, and she turns daring and heroic whenever Izumi is in trouble. She's the “perfect girlfriend” at first glance, though she's a poor cook."],traits:["Sweet","Heroic when needed"],rel:["Izumi: boyfriend","Kyo Nekozaki and Yui Hachimitsu: friends and classmates","Shu Inuzuka: sees her as a rival"]},
+"shikimori/izumi":{jp:"和泉",voice:"Shuichiro Umeda",who:"Second-year student, Shikimori's boyfriend",about:["He has terrible luck and keeps getting dragged into trouble, but he stays positive. He's an excellent student and a skilled dessert maker."],traits:["Unlucky","Positive","Great at desserts"],rel:["Shikimori: girlfriend","Shu Inuzuka: friend and classmate"]},
+"shikimori/kyo-nekozaki":{jp:"",voice:"Misato Matsuoka",who:"Shikimori's friend and classmate",about:["Cheerful and athletic. She supports the couple, though she likes to tease them."],traits:["Cheerful","Athletic"],rel:["Shikimori: friend","Yui Hachimitsu: friend"]},
+"shikimori/yui-hachimitsu":{jp:"",voice:"Rina Hidaka",who:"Shikimori's friend and classmate",about:["Expressionless and observant. She prefers staying indoors and is bad at sports."],traits:["Observant","Calm"],rel:["Shikimori: friend","Kyo Nekozaki: friend"]},
+"shikimori/shu-inuzuka":{jp:"",voice:"Nobuhiko Okamoto",who:"Izumi's friend and classmate",about:["Energetic and likes to goof around, but serious about his studies. He sees Shikimori as a rival."],traits:["Energetic","Studious"],rel:["Izumi: friend","Shikimori: rival"]},
+"angel-next-door/amane-fujimiya":{jp:"藤宮 周",voice:"Taito Ban",who:"High school student, lives alone",about:["A high school boy who lives alone in a small apartment. He isn't good at organizing, so he often eats out or buys convenience store food.","He's awkward and lonely. One rainy day he lends Mahiru his umbrella, and that starts everything. By the end of the first season he confesses to her and they start dating."],traits:["Awkward","Lonely"],rel:["Mahiru Shiina: neighbor, later girlfriend","Itsuki Akazawa: friend and classmate","His mother: grows fond of Mahiru"]},
+"angel-next-door/mahiru-shiina":{jp:"椎名 真昼",voice:"Manaka Iwami",who:"Amane's classmate, the school's “angel”",about:["She's idolized at school for her beauty, grades and athletic ability, and is nicknamed the “Angel”.","She comes from a wealthy family but lives apart from her parents, who aren't on good terms. Her name means “noon”, given by her father Asahi (“morning sun”). She starts out showing no feelings for Amane, but warms up to him and realizes she may be falling for him."],traits:["Kind","Gorgeous","Top of her class"],rel:["Amane Fujimiya: next-door neighbor, later boyfriend","Chitose Shirakawa: friend","Amane's mother: appreciates how she cares for him"],fact:"Her voice actor, Manaka Iwami, also performs the ending theme covers."},
+"angel-next-door/itsuki-akazawa":{jp:"赤澤 樹",voice:"Taku Yashiro",who:"Amane's best friend",about:["Amane's friend and classmate, and one of his main sources of advice about Mahiru.","He's Chitose's boyfriend and calls her “Chii”."],traits:[],rel:["Amane Fujimiya: friend","Chitose Shirakawa: girlfriend"]},
+"angel-next-door/chitose-shirakawa":{jp:"白河 千歳",voice:"Haruka Shiraishi",who:"Mahiru's friend",about:["Itsuki's girlfriend, and a classmate of Amane. She befriends Mahiru."],traits:[],rel:["Itsuki Akazawa: boyfriend","Mahiru Shiina: friend"]},
+
+"horimiya/kyoko-hori":{jp:"堀 京子",voice:"Haruka Tomatsu",who:"High school student",about:["She excels academically and is very family-oriented. At school she's popular and put together, but at home she dresses plainly and does the housework.","She looks after her younger brother Sota, and her father is Kyosuke. She and Miyamura keep each other's secrets. In childhood she bullied Kakeru Sengoku, and she helps the student council out of guilt."],traits:["Smart","Family-oriented"],rel:["Izumi Miyamura: boyfriend","Yuki Yoshikawa and Remi Ayasaki: friends","Tooru Ishikawa: has feelings for her"]},
+"horimiya/izumi-miyamura":{jp:"宮村 伊澄",voice:"Koki Uchiyama",who:"High school student",about:["At school he's quiet and gloomy, a bookish class loner with glasses. Outside school he has a secret side, with piercings and tattoos.","He discovers Hori's secret while escorting her brother Sota home, and she learns his. After she becomes his girlfriend, he cuts his hair and stops wearing glasses."],traits:["Quiet","Hidden side"],rel:["Kyoko Hori: girlfriend","Tooru Ishikawa: friend","Yuki Yoshikawa: learns his secret"]},
+"horimiya/yuki-yoshikawa":{jp:"",voice:"",who:"Classmate and Hori's friend",about:["Hori's friend. She learns Miyamura's secret after an accident, and later asks him to help her bake cupcakes, which turn out burnt. Ishikawa encourages her to keep baking."],traits:["Sometimes jealous"],rel:["Kyoko Hori: friend","Izumi Miyamura: learns his true appearance","Tooru Ishikawa: encourages her baking"]},
+"horimiya/tooru-ishikawa":{jp:"",voice:"",who:"Classmate and Miyamura's friend",about:["Kind and supportive. He stays friends with Miyamura even though he has feelings for Hori.","He plans to confess to Hori, then falls into a slump after he learns she's dating Miyamura."],traits:["Kind","Supportive"],rel:["Izumi Miyamura: friend","Kyoko Hori: has feelings for her"]},
+"horimiya/kakeru-sengoku":{jp:"",voice:"",who:"Student council member",about:["Hori bullied him in childhood. In episode 2 he's accused of losing the budget report, until Miyamura proves it was dropped by Remi."],traits:[],rel:["Kyoko Hori: childhood bully, now a source of guilt for her","Izumi Miyamura: clashes with him"]},
+"horimiya/remi-ayasaki":{jp:"",voice:"",who:"Student council member",about:["Competitive and provocative. She beats Hori in a table tennis tournament by threatening to steal Miyamura away.","She's also the one who accidentally dropped the budget report in episode 2."],traits:["Competitive","Provocative"],rel:["Kyoko Hori: rival","Izumi Miyamura: she bumps into him"]},
+
+"masamune/masamune-makabe":{jp:"真壁 政宗",voice:"Natsuki Hanae",who:"High school student, Class 2-B",about:["As a chubby kid he befriended Aki, then was rejected and nicknamed “Piggy”. He dieted, trained and changed his family name after his grandfather adopted him.","Now he's handsome, vain and determined, and he's set on revenge: making Aki fall for him, then rejecting her. He calls it his “Dead or Love Plan”. In the end, he affirms his love for Aki."],traits:["Vain","Determined"],rel:["Aki Adagaki: childhood friend and love interest","Yoshino Koiwai: ally","Neko Fujinomiya: pursued by her"]},
+"masamune/aki-adagaki":{jp:"安達垣 愛姫",voice:"Ayaka Ohashi",who:"High school student, Class 2-A",about:["She's brutal toward men, which earned her the nickname “Cruel Princess”. Her hatred of men comes from Masamune's sudden departure, which broke her heart. She had a childhood crush on him, and found chubby Masamune cute.","She comes from a well-off family, and she's proud and persistent."],traits:["Brutal","Proud","Persistent"],rel:["Masamune Makabe: childhood friend and love interest","Yoshino Koiwai: her maid","Kanetsugu: her fiancé"],fact:"She's prone to hypoglycemia and has to eat large quantities of food."},
+"masamune/yoshino-koiwai":{jp:"小岩井 吉乃",voice:"Inori Minase",who:"Aki's maid and classmate",about:["Her family has served the Adagaki family for 300 years. She looks clumsy and shy, but she's actually deceptive and cold, and can hurt Aki without hesitation.","Eight years earlier she disguised herself as Aki, rejected Masamune and gave him the “Pig's foot” nickname out of jealousy. She regrets it, allies with Masamune and falls for him, though her confession is refused. She tries to reunite Masamune and Aki."],traits:["Deceptive","Regretful"],rel:["Aki Adagaki: serves her","Masamune Makabe: ally she falls for"]},
+"masamune/neko-fujinomiya":{jp:"藤ノ宮 寧子",voice:"Suzuko Mimori",who:"Transfer student in Masamune's class",about:["Persistent and cheerful. She supports Masamune's choices even after he rejects her, and enjoys the chase of falling in love.","She comes from a wealthy family and is frail. She was chubby as a child and fell in love with Masamune then. She had surgery for her condition, though it can't cure it, and she hides it behind a cheerful front."],traits:["Cheerful","Persistent"],rel:["Masamune Makabe: pursues him","Aki Adagaki: rival","Kojuro Shuri: has a crush on her"],fact:"Aki and Yoshino nicknamed her the “Commando Princess”."},
+"masamune/kojuro-shuri":{jp:"朱里 小十郎",voice:"Saori Hayami",who:"Masamune's best friend, Class 2-B",about:["He looks like a girl but is a boy, and the series jokes about it often. He's shy about expressing his feelings and skilled at making sweets and pastries.","He helped Masamune choose sweets for Aki for White Day, and appeared as Snow White in the school play."],traits:["Shy","Great at baking"],rel:["Masamune Makabe: best friend","Neko Fujinomiya: has a crush on her"]},
+"masamune/tae-futaba":{jp:"双葉 妙",voice:"Azusa Tadokoro",who:"Class representative, Class 2-B",about:["The class rep. She's organized, and plans class activities and proficiency tests. She proposed the Snow White play for the Yasaka Festival.","She later admits she had feelings for Masamune, but says she's glad to have friends."],traits:["Organized"],rel:["Masamune Makabe: friend, once confessed to him","Kojuro Shuri: friend"]},
+
+"married-couple/jiro-yakuin":{jp:"薬院 次郎",voice:"Seiichiro Yamashita",who:"Third-year high school student",about:["An awkward introvert with self-esteem issues, but kind and hardworking at heart. He prefers gaming on his handheld console to talking to people.","He's forced to pair up with Akari in the school's couples training program. His real goal is to pair with his childhood friend Shiori. In middle school he meant to confess to her but stopped when she accidentally friend-zoned him. As the training goes on, he develops deeper feelings for Akari, which confuses him."],traits:["Introverted","Insecure","Kind"],rel:["Akari Watanabe: training partner","Shiori Sakurazaka: childhood friend, unrequited crush","Sadaharu Kamo: best friend"]},
+"married-couple/akari-watanabe":{jp:"渡辺 星",voice:"Saori Onishi",who:"Third-year high school student, a gyaru",about:["Extroverted and confident on the surface, but deep down sweet, shy and kind to her friends and loved ones.","She wanted to be Minami Tenjin's partner in the training, and was willing to do almost anything, including acting like a well-behaved newlywed with Jiro. Her crush on Minami fades and she falls for Jiro. Jiro was her first and only kiss."],traits:["Confident","Shy inside","Kind"],rel:["Jiro Yakuin: training partner","Sachi Takamiya and Natsumi Ohashi: best friends","Shu Terafune: has a crush on her"]},
+
+"gatherer/takeru-kamishiro":{jp:"タケル",voice:"Nobunaga Shimazaki",who:"Material harvester and adventurer",about:["A former 28-year-old Japanese office worker, now a material harvester and guild master of the adventuring party Soukoku-no-Dan.","He has extraordinary magical power and a rare skill that finds valuable items. He's a pacifist, easygoing and overly kind, with no interest in fame or recognition. He enjoys good food and a relaxed life."],traits:["Easygoing","Kind","Pacifist"],rel:["Bee: companion","Brolite: friend and traveling partner"]},
+"gatherer/bee":{jp:"ビー",voice:"Ayasa Ito",who:"Ancient dragon hatchling",about:["A hatchling of the Ancient Dragon lineage, born when Takeru channeled his magical power to help it hatch.","Petite and adorable, with a huge appetite, and it's dependable and capable. It's skilled in spirit arts and exploration, and it's the party's mascot."],traits:["Adorable","Hungry","Capable"],rel:["Takeru Kamishiro: companion","Brolite: party member"]},
+"gatherer/brolite":{jp:"ブロライト",voice:"Makoto Koichi",who:"Elf and party fighter",about:["An elf, with graceful features, but playful and mischievous. Brolite acts and speaks like a young boy, is energetic and carefree and often ends up dirty, and has a hearty appetite.","A capable fighter who wields dual short swords. Brolite meets Takeru on his journey through the world of Madeus and becomes a key member of the party."],traits:["Playful","Energetic","Fighter"],rel:["Takeru Kamishiro: friend and traveling partner","Bee: party member"]},
+
+"cheat-skill/yuya-tenjo":{jp:"天上 優夜",voice:"Yoshitsugu Matsuoka",who:"The protagonist",about:["A former target of bullying who gains strength, height and looks after entering another world. He stays self-deprecating and oblivious to how much he's changed people.","He travels between Earth and Argena, with friends, enemies and familiars along the way."],traits:["Self-deprecating","Oblivious","Strong"],rel:["Kaori Hojo: close friend","Lexia and Luna: admirers","Night and Akatsuki: familiars"]},
+"cheat-skill/lexia-von-arselia":{jp:"レクシア・フォン・アルセリア",voice:"Kaori Maeda",who:"Half-elf princess",about:["The first princess of Arselia, headstrong and intuitive. She faces racial hatred and assassination attempts from her half-brother.","She falls for Yuya and enrolls at Osei Academy with Luna to be near him."],traits:["Headstrong","Intuitive","Determined"],rel:["Yuya Tenjo: love interest","Luna: bodyguard and rival"]},
+"cheat-skill/kaori-hojo":{jp:"宝城 佳織",voice:"Akari Kito",who:"The chairman's daughter",about:["Gentle and polite, clumsy at athletics but with huge throwing strength.","She invited Yuya to Osei, is his close friend, and has romantic feelings for him."],traits:["Gentle","Polite","Clumsy"],rel:["Yuya Tenjo: close friend, crush"]},
+"cheat-skill/night":{jp:"ナイト",voice:"Nao Toyama",who:"Yuya's Black Fenrir",about:["A Black Fenrir puppy Yuya adopted. He grows stronger and gets a mature form at night.","He's named after the 夜 in Yuya's name."],traits:["Loyal","Stronger at night"],rel:["Yuya Tenjo: owner"]},
+"cheat-skill/luna":{jp:"ルナ",voice:"Ai Kakuma",who:"Former assassin",about:["A silver-haired former assassin known as the Headhunter, hired to kill Lexia but stopped by Yuya.","She fell in love with him, now serves as Lexia's bodyguard, and often rivals Lexia for his affection."],traits:["Cool","Devoted"],rel:["Lexia: protects, rivals","Yuya Tenjo: love interest"]},
+"cheat-skill/kaede-kazama":{jp:"風間 楓",voice:"Ayana Taketatsu",who:"Track and field member",about:["An energetic member of Osei's track and field team.","She became interested in Yuya after seeing his athletic ability."],traits:["Energetic","Athletic"],rel:["Yuya Tenjo: interested in him"]},
+"cheat-skill/yuti":{jp:"ユティ",voice:"Rina Hidaka",who:"Former Fallen Saint",about:["A former Fallen Saint and apprentice of the Bow Saint, manipulated by the Evils into seeking revenge.","After Yuya defeats her she's placed in his care and enrolls in Osei's junior high classes with Kaori's help."],traits:["Manipulated","Starting over"],rel:["Yuya Tenjo: guardian","Kaori Hojo: helps her"]},
+"cheat-skill/akatsuki":{jp:"アカツキ",voice:"Yuka Iguchi",who:"Yuya's second familiar",about:["A young Meng Huai boar with a healing aura but little combat power.","Yuya named him for his red fur."],traits:["Healer","Small but sweet"],rel:["Yuya Tenjo: owner"]},
+"alya/alisa-alya-kujo":{jp:"",voice:"Sumire Uesaka",who:"Student council beauty",about:["Half-Russian, aloof and cold on the surface, and a high achiever in class. Secretly she's in love with Masachika, and flirts with him in Russian, thinking he can't understand.","In Russia, her effort caused conflict with classmates who did the minimum. She dislikes being called “Princess”, and she's a candidate for student council president."],traits:["Aloof","High achiever","Secretly sweet"],rel:["Masachika Kuze: love interest","Yuki Suou: rival","Maria Kujo: older sister"],fact:"Her voice actor, Sumire Uesaka, also performs the ending songs as Alya."},
+"alya/masachika-kuze":{jp:"",voice:"",who:"Alya's seatmate",about:["He seems lazy and unmotivated, but he's capable and cares about other people. He hides his feelings for Alya.","His parents divorced, and he and his mother were exiled by the Suou family grandfather. He learned basic Russian to talk to a Russian girl he knew as a child."],traits:["Seems lazy","Capable","Caring"],rel:["Alya Kujo: love interest","Yuki Suou: younger sister, uses a different family name","Maria Kujo and Ayano Kimishima: friends"]},
+"alya/yuki-suou":{jp:"",voice:"",who:"Student council",about:["She enjoys teasing people and is competitive. She's Alya's rival for both the presidency and Masachika's attention.","She's part of the Suou family, whose grandfather pushes her to become president. She was student council president in middle school, and considers Masachika the secret greatest prodigy of the Suou family."],traits:["Teasing","Competitive"],rel:["Masachika Kuze: older brother","Alya Kujo: rival","Ayano Kimishima: ally"]},
+"alya/maria-kujo":{jp:"",voice:"",who:"Alya's older sister",about:["Teasing, and a quiet supporter of Alya's romance with Masachika, though she keeps it subtle because she's Alya's sister. She serves on the student council with Alya.","She once found a hypnosis book that led to a scene where she and Alya were hypnotized, and she later takes revenge on Masachika for that."],traits:["Teasing","Supportive"],rel:["Alya Kujo: younger sister","Masachika Kuze: feels she knows him from somewhere"]},
+"alya/nonoa-miyamae":{jp:"",voice:"",who:"Classmate in the presidential race",about:["Sayaka's best friend and teammate in the presidential race. She doesn't care about her own reputation and will spread gossip to help her friend.","She planted friends in the audience to whisper against Alya for being foreign."],traits:[],rel:["Sayaka: best friend","Alya Kujo: opponent"]},
+"alya/ayano-kimishima":{jp:"",voice:"",who:"Works for the Suou family",about:["Works for the Suou family and is Yuki's potential vice-president. She openly admires Yuki and is blunt, and she dislikes Masachika's slacker personality.","She told Masachika that his grandfather was angry about his support for Alya, and she competed with Alya to nurse him when he was ill."],traits:["Blunt"],rel:["Yuki Suou: employer and ally","Masachika Kuze: rival for his attention","Alya Kujo: competitor"]},
+
+"iceblade/ray-white":{jp:"レイ=ホワイト",voice:"Junya Enoki",who:"The Iceblade Sorcerer",about:["The Iceblade Sorcerer who won a major war. He enrolls at Arnold Academy disguised as a commoner, where people from higher-class backgrounds look down on him."],traits:[],rel:[]},
+"iceblade/amelia-rose":{jp:"アメリア=ローズ",voice:"Iori Saeki",who:"Main cast",about:[],traits:[],rel:[]},
+"iceblade/elisa-griffith":{jp:"エリサ=グリフィス",voice:"Nana Harumura",who:"Main cast",about:[],traits:[],rel:[]},
+"iceblade/rebecca-bradley":{jp:"レベッカ=ブラッドリィ",voice:"Azumi Waki",who:"Main cast",about:[],traits:[],rel:[]}
+};
+
+Object.assign(CINFO,{
+"horimiya/kyoko-hori":{jp:"堀 京子",voice:"Haruka Tomatsu",who:"High school student",about:["She excels academically and is very family-oriented. At school she's popular and put together, but at home she dresses plainly and does the housework. She seems frivolous but is actually plain, practical and family-oriented.","She looks after her younger brother Sota, and her father is Kyosuke. She and Miyamura keep each other's secrets. In childhood she bullied Kakeru Sengoku, and she helps the student council out of guilt."],traits:["Smart","Practical","Family-oriented"],rel:["Izumi Miyamura: boyfriend","Yuki Yoshikawa and Remi Ayasaki: friends","Tooru Ishikawa: has feelings for her","Sota Hori: younger brother"]},
+"horimiya/izumi-miyamura":{jp:"宮村 伊澄",voice:"Kouki Uchiyama",who:"High school student",about:["At school he's quiet and gloomy, a bookish class loner with glasses who looks like an average, plain boy. Outside school he has a secret side, with piercings and tattoos, and a bit of a bad-boy streak.","He discovers Hori's secret while escorting her brother Sota home, and she learns his. After she becomes his girlfriend, he cuts his hair and stops wearing glasses."],traits:["Quiet","Gentle","Hidden side"],rel:["Kyoko Hori: girlfriend","Tooru Ishikawa: friend","Yuki Yoshikawa: learns his secret"]},
+"horimiya/yuki-yoshikawa":{jp:"吉川 由紀",voice:"Yurie Kozakai",who:"Classmate and Hori's friend",about:["Hori's friend. She learns Miyamura's secret after an accident, and later asks him to help her bake cupcakes, which turn out burnt. Ishikawa encourages her to keep baking."],traits:["Sometimes jealous"],rel:["Kyoko Hori: friend","Izumi Miyamura: learns his true appearance","Tooru Ishikawa: encourages her baking"]},
+"horimiya/tooru-ishikawa":{jp:"石川 透",voice:"Seiichiro Yamashita",who:"Classmate and Miyamura's friend",about:["Kind and supportive. He stays friends with Miyamura even though he has feelings for Hori.","He plans to confess to Hori, then falls into a slump after he learns she's dating Miyamura."],traits:["Kind","Supportive"],rel:["Izumi Miyamura: friend","Kyoko Hori: has feelings for her"]},
+"horimiya/kakeru-sengoku":{jp:"仙石 翔",voice:"Nobuhiko Okamoto",who:"Student council president",about:["The student council president, and smart. Hori bullied him in childhood. In episode 2 he's accused of losing the budget report, until Miyamura proves it was dropped by Remi.","He's friends with Sakura Kono and Remi Ayasaki on the student council."],traits:["Smart"],rel:["Kyoko Hori: childhood bully, now a source of guilt for her","Remi Ayasaki and Sakura Kono: student council friends","Izumi Miyamura: clashes with him"]},
+"horimiya/remi-ayasaki":{jp:"綾崎 レミ",voice:"MAO",who:"Student council member",about:["The student council's de facto mascot, popular with the boys. She's competitive and provocative. She beats Hori in a table tennis tournament by threatening to steal Miyamura away.","She's also the one who accidentally dropped the budget report in episode 2."],traits:["Competitive","Provocative","Popular"],rel:["Kyoko Hori: rival","Kakeru Sengoku and Sakura Kono: student council friends","Izumi Miyamura: she bumps into him"]},
+
+"alya/alisa-alya-kujo":{jp:"",voice:"Sumire Uesaka",who:"Student council accountant, top of her class",about:["Half-Russian with silver hair, and the “solitary princess” of Seiren Private Academy. Her classmates see her as unapproachable. She's aloof and cold on the surface, and a high achiever in class.","Secretly she's in love with Masachika, and flirts with him in Russian, thinking he can't understand. She dislikes being called “Princess”, and she's a candidate for student council president."],traits:["Aloof","High achiever","Secretly sweet"],rel:["Masachika Kuze: seatmate and love interest","Yuki Suou: rival","Maria Kujo: older sister"],fact:"Her voice actor, Sumire Uesaka, also performs the ending songs as Alya."},
+"alya/masachika-kuze":{jp:"",voice:"Kohei Amasaki",who:"Alya's seatmate",about:["He sits next to Alya and seems lazy and unmotivated. He often falls asleep and forgets his textbooks, but he's capable and cares about other people.","He can secretly understand the Russian she mutters under her breath, and hides it. His parents divorced, and he and his mother were exiled by the Suou family grandfather. He learned basic Russian to talk to a Russian girl he knew as a child."],traits:["Seems lazy","Capable","Caring"],rel:["Alya Kujo: love interest","Yuki Suou: younger sister, uses a different family name","Maria Kujo and Ayano Kimishima: friends"]},
+"alya/yuki-suou":{jp:"",voice:"Wakana Maruoka",who:"Student council",about:["She enjoys teasing people and is competitive. She's Alya's rival for both the presidency and Masachika's attention.","She's part of the Suou family, whose grandfather pushes her to become president. She was student council president in middle school, and considers Masachika the secret greatest prodigy of the Suou family."],traits:["Teasing","Competitive"],rel:["Masachika Kuze: older brother","Alya Kujo: rival","Ayano Kimishima: ally"]},
+"alya/maria-kujo":{jp:"",voice:"Yukiyo Fujii",who:"Alya's older sister",about:["Teasing, and a quiet supporter of Alya's romance with Masachika, though she keeps it subtle because she's Alya's sister. She serves on the student council with Alya.","She once found a hypnosis book that led to a scene where she and Alya were hypnotized, and she later takes revenge on Masachika for that."],traits:["Teasing","Supportive"],rel:["Alya Kujo: younger sister","Masachika Kuze: feels she knows him from somewhere"]},
+"alya/ayano-kimishima":{jp:"",voice:"Saya Aizawa",who:"Works for the Suou family",about:["Works for the Suou family and is Yuki's potential vice-president. She openly admires Yuki and is blunt, and she dislikes Masachika's slacker personality.","She told Masachika that his grandfather was angry about his support for Alya, and she competed with Alya to nurse him when he was ill."],traits:["Blunt"],rel:["Yuki Suou: employer and ally","Masachika Kuze: rival for his attention","Alya Kujo: competitor"]},
+
+"lie-in-april/kousei-arima":{jp:"有馬 公生",voice:"Natsuki Hanae",who:"Former child piano prodigy",about:["Nicknamed the “Human Metronome” because he followed the score so strictly. His mother trained him harshly, and after her death he's been unable to hear his own playing. He lives alone while his father travels for work.","Cynical, pessimistic and melancholic, but kind and caring toward his friends. Kaori draws him back to music."],traits:["Cynical","Melancholic","Kind"],rel:["Kaori Miyazono: the violinist who draws him back to music","Tsubaki Sawabe: childhood friend and neighbor","Ryota Watari: childhood friend"]},
+"lie-in-april/kaori-miyazono":{jp:"宮園 かをり",voice:"Risa Taneda",who:"Free-spirited violinist",about:["A cheerful, energetic and wild violinist who ignores the score and plays by feel. She's passionate and hot-tempered, but kind, and especially gentle with children.","She has been ill since childhood and hides how serious it is behind a cheerful front. She switched from piano to violin so she could play with Kousei. Her “lie in April” was pretending to have a crush on Watari to stay close to Kousei."],traits:["Cheerful","Wild","Passionate"],rel:["Kousei Arima: has loved him since childhood","Ryota Watari: the “lie” crush","Tsubaki Sawabe: close friend and rival"]},
+"lie-in-april/tsubaki-sawabe":{jp:"澤部 椿",voice:"Ayane Sakura",who:"Kousei's childhood friend",about:["A baseball player and good student, with short hair and a tomboy manner. She's athletic and energetic with a gentle side, but quick-tempered, and she often feels misunderstood.","She has loved Kousei for years, though she long denied it."],traits:["Athletic","Quick-tempered","Gentle"],rel:["Kousei Arima: childhood friend and neighbor","Kaori Miyazono: friend and romantic rival","Ryota Watari: childhood friend"]},
+"lie-in-april/ryota-watari":{jp:"渡 亮太",voice:"Ryota Ohsaka",who:"Kousei's friend, soccer captain",about:["Captain of the school soccer team and popular with many girls. He's cheerful and sociable with a playboy image, but down to earth, levelheaded and a loyal friend.","He hid his emotions behind a carefree front, and he's more sensitive than he looks."],traits:["Cheerful","Loyal","Sociable"],rel:["Kousei Arima: best friend","Kaori Miyazono: friend who tried to bring her and Kousei together","Tsubaki Sawabe: childhood friend"]}
+});
+var CNOTES={};
+
+function cdl(a,c,sl){
+ var I=CINFO[a.slug+'/'+sl]||{};
+ var dl='<dl><dt>Role</dt><dd>'+esc(I.who||c[1])+'</dd>'+(I.jp?'<dt>Japanese</dt><dd>'+esc(I.jp)+'</dd>':'')+(I.voice?'<dt>Voice</dt><dd>'+esc(I.voice)+'</dd>':'')+'<dt>From</dt><dd><a href="#/'+encodeURIComponent(a.slug)+'">'+esc(a.title)+'</a></dd></dl>';
+ var h=dl;
+ if(I.about&&I.about.length)h+='<h3 class="sub" style="margin-top:16px">Who they are</h3>'+I.about.map(function(t){return '<p class="cabout">'+esc(t)+'</p>'}).join('');
+ if(I.traits&&I.traits.length)h+='<div class="tags" style="margin-top:12px">'+I.traits.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
+ if(I.rel&&I.rel.length)h+='<h3 class="sub" style="margin-top:16px">Relationships</h3><ul class="clean crel">'+I.rel.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
+ if(I.fact)h+='<div class="take"><b>Fun fact</b>'+esc(I.fact)+'</div>';
+ return h}
+
+function speechBox(a){if(!a.speech)return '';var sp=a.speech;
+ return '<div class="felt speech" data-lang="jp" style="--c:'+a.color+'"><div class="sphead"><b>'+esc(sp.title)+'</b><button type="button" class="sptr" aria-label="Translate to English">Translate to English</button></div><p class="spjp" lang="ja">'+esc(sp.jp)+'</p><p class="spen" lang="en" hidden>'+esc(sp.en)+'</p></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('.sptr');if(!b)return;var box=b.closest('.speech');var en=box.getAttribute('data-lang')==='jp';
+ box.setAttribute('data-lang',en?'en':'jp');box.querySelector('.spjp').hidden=en;box.querySelector('.spen').hidden=!en;
+ b.textContent=en?'日本語に戻す':'Translate to English';b.setAttribute('aria-label',en?'Show in Japanese':'Translate to English')});
+function charPage(a,ci){
+ var c=a.chars[ci],sl=slug(c[0]),p='images/'+a.slug+'/characters/'+(c[2]||sl)+'.jpg',note=CNOTES[a.slug+'/'+sl];
+ var pv=a.chars[(ci-1+a.chars.length)%a.chars.length],nx=a.chars[(ci+1)%a.chars.length];
+ var lk=function(x){return '#/c/'+a.slug+'/'+slug(x[0])};
+ return '<section class="show" style="--c:'+a.color+';border-top:0;padding-top:30px">'
+ +'<div class="banner"><div class="ov"><div class="rk">'+esc(a.title)+'</div><h1>'+esc(c[0])+'</h1><div class="jp">'+esc(c[1])+'</div></div></div>'
+ +(a.speech?'<a class="hdtag" href="#/'+encodeURIComponent(a.slug)+'">'+esc(a.title)+' hit different →</a>':'')
+ +'<div class="cols"><div class="box"><h3>About</h3>'+cdl(a,c,sl)
+ +(note?'<div class="take"><b>My thoughts</b>'+esc(note)+'</div>':'')+'</div>'
+ +'<div class="box cportrait">'+(a.noimg?phx:ph)(p,c[0])+'</div></div>'
+ +'<h3 class="sub">More from '+esc(a.title)+'</h3><div class="tchips">'+a.chars.map(function(x,i){return i===ci?'':'<a class="tchip" style="--c:'+a.color+'" href="'+lk(x)+'"><span>'+esc(x[0])+'</span></a>'}).join('')+'</div></section>'
+ +'<div class="pager"><a href="'+lk(pv)+'">← '+esc(pv[0])+'</a><a class="mid" href="#/'+encodeURIComponent(a.slug)+'">'+esc(a.title)+'</a><a href="'+lk(nx)+'">'+esc(nx[0])+' →</a></div>'}
+
+PAGES.final=function(){var five=ANIMES.filter(function(a){return a.cry}).sort(function(a,b){return a.cry-b.cry});
+ return '<section class="fin"><small class="f1">One last thing</small><h1 class="f2">I lied. I want love, <em>but the love I want is not in this reality.</em></h1>'
+ +'<p class="f3">These five showed me a kind of closeness I didn\'t know I was looking for. Quiet, patient, real. I can watch it, I can feel it, and I wish I could live it.</p>'
+ +'<div class="five f4">'+five.map(function(a){return '<a style="--c:'+a.color+'" href="#/'+encodeURIComponent(a.slug)+'">'+esc(a.title)+'</a>'}).join('')+'</div>'
+ +'<a class="back f4" href="#/">← back to the start</a></section>'};
+PAGES.explore=function(){var info={moments:"The scenes that got me, and why",start:"What to watch first",characters:"Everyone from every anime",next:"What I want to watch next",final:"Why these five"};
+ return pageWrap('Explore','Explore.','More ways to go through the site.','<div class="exgrid">'+EXPLORE.map(function(e){return '<a class="excard" href="#/'+e[0]+'"><b>'+esc(e[1])+'</b><span>'+esc(info[e[0]]||'')+'</span><i aria-hidden="true">→</i></a>'}).join('')+'</div>')};
+function setBnav(){var h=location.hash,k=(h===''||h==='#'||h==='#/')?'fav':h==='#list'?'list':h==='#/tiers'?'tier':'';
+ if(!k&&/^#\/(moments|start|characters|next|explore)$/.test(h))k='more';
+ [].forEach.call(document.querySelectorAll('#bnav a'),function(a){var on=a.getAttribute('data-k')===k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+
+function route(){
+  setBnav();
+  var m=location.hash.match(/^#\/(.+)$/),id=m?decodeURIComponent(m[1]):null;
+  var i=id?ANIMES.findIndex(function(a){return a.slug===id}):-1;
+  if(!id){
+    $('#home').hidden=false;$('#page').hidden=true;$('#tabs').hidden=false;$('#navback').hidden=true;
+    tab(location.hash==='#list'?'list':'fav');document.title='My Anime | Fan Page';window.scrollTo(0,0);return}
+  $('#home').hidden=true;$('#page').hidden=false;$('#tabs').hidden=true;$('#navback').hidden=false;
+  if(id&&id.indexOf('c/')===0){var pr=id.split('/'),an=byslug(pr[1]),ci=an?an.chars.map(function(x){return slug(x[0])}).indexOf(pr[2]):-1;
+    if(ci>-1){$('#navback').href='#/'+encodeURIComponent(an.slug);document.title=an.chars[ci][0]+' | My Anime';$('#page').innerHTML=charPage(an,ci);window.scrollTo(0,0);return}}
+  if(PAGES[id]){$('#navback').href='#/';document.title=((EXPLORE.filter(function(e){return e[0]===id})[0]||['','Explore'])[1])+' | My Anime';$('#page').innerHTML=PAGES[id]();window.scrollTo(0,0);return}
+  if(id==='tiers'){$('#navback').href='#/';document.title='Tier list | My Anime';$('#page').innerHTML=tierPage();window.scrollTo(0,0);return}
+  if(i<0){$('#navback').href='#/';document.title='Not found | My Anime';$('#page').innerHTML='<div class="missingmsg"><h1>Anime not found</h1><p><a href="#/">Back to all anime</a></p></div>';return}
+  var a=ANIMES[i],pv=ANIMES[(i-1+ANIMES.length)%ANIMES.length],nx=ANIMES[(i+1)%ANIMES.length],back=(fromList||a.list)?'#list':'#/';
+  $('#navback').href=back;
+  document.title=a.title+' | My Anime';
+  $('#page').innerHTML='<section class="show" style="--c:'+a.color+';border-top:0;padding-top:30px">'+body(a)+'</section>'
+   +'<div class="pager"><a href="#/'+encodeURIComponent(pv.slug)+'">← '+esc(pv.title)+'</a><a class="mid" href="'+back+'">All anime</a><a href="#/'+encodeURIComponent(nx.slug)+'">'+esc(nx.title)+' →</a></div>';
+  window.scrollTo(0,0);
+}
+(function(){
+ var w=ANIMES.length,t=ANIMES.filter(function(a){return a.cry}).length;
+ $('#stats').innerHTML='<div><b>'+w+'</b><span>animes rated</span></div><div><b>'+t+'</b><span>hit different</span></div><div><b>3</b><span>legendary</span></div>';
+ $('#exlist').innerHTML=EXPLORE.map(function(e){var soon=(e[0]==='next'&&!PLAN.length);return '<a class="exbtn" href="#/'+e[0]+'">'+esc(e[1])+(soon?'<small>soon</small>':'')+'</a>'}).join('');
+ var count={};ANIMES.filter(function(a){return !a.list}).forEach(function(a){a.tags.forEach(function(g){count[g]=(count[g]||0)+1})});
+ var tags=Object.keys(count).sort(function(a,b){return count[b]-count[a]||a.localeCompare(b)});
+ $('#filters').innerHTML='<button type="button" class="fchip on" data-t="">All</button>'+tags.map(function(g){return '<button type="button" class="fchip" data-t="'+esc(g)+'">'+esc(g)+'</button>'}).join('');
+ $('#filters').addEventListener('click',function(e){var b=e.target.closest('.fchip');if(!b)return;var g=b.getAttribute('data-t');
+  [].forEach.call(document.querySelectorAll('.fchip'),function(x){x.classList.toggle('on',x===b)});
+  [].forEach.call(document.querySelectorAll('#fav .tile'),function(tl){tl.hidden=!!g&&tl.getAttribute('data-tags').split('|').indexOf(g)<0})});
+ document.addEventListener('click',function(e){var b=e.target.closest('#share');if(!b)return;var u=location.href;
+  var lab=b.querySelector('span');var done=function(){b.classList.add('ok');lab.textContent='Link copied';setTimeout(function(){b.classList.remove('ok');lab.textContent='Copy link'},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,done)}
+  else{var x=document.createElement('textarea');x.value=u;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(_){}document.body.removeChild(x);done()}});
+})();
+window.addEventListener('hashchange',route);route();document.addEventListener('DOMContentLoaded',setBnav);
+var lb=$('#lb');
+document.addEventListener('click',function(e){var im=e.target.closest('.ph:not(.missing) img');if(im){$('#lbimg').src=im.src;lb.showModal()}else if(e.target===lb||e.target.id==='lbimg')lb.close()});
+</script>
+<nav class="bnav" id="bnav" aria-label="Main"><a href="#/" data-k="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg><span>Favorites</span></a><a href="#list" data-k="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Watched</span></a><a href="#/tiers" data-k="tier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h11M4 19h6"/></svg><span>Tier list</span></a><a href="#/explore" data-k="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg><span>Explore</span></a></nav>
+</body>
+</html>
